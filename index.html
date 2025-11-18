@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القرآن الكريم – منصة منارة الإسلام</title>
+
+    <!-- خط Scheherazade New -->
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الشريط الجانبي -->
+    <div class="sidebar">
+        <button onclick="increaseFont()">A+</button>
+        <button onclick="decreaseFont()">A-</button>
+        <button onclick="toggleTheme()">🌙</button>
+        <button onclick="scrollDown()">⬇</button>
+        <button onclick="scrollUp()">⬆</button>
+    </div>
+
+    <div class="container">
+
+        <!-- اختيار السورة -->
+        <div class="surah-picker">
+            <select id="surahSelect" onchange="loadSurah()"></select>
+        </div>
+
+        <!-- الهيدر -->
+        <div class="surah-header">
+            <h1 id="surahName" class="surah-name">Loading…</h1>
+            <div class="decor"></div>
+            <div id="ayahCount" class="ayah-count"></div>
+
+            <!-- مشغل الصوت -->
+            <div class="player">
+                <audio id="audio"></audio>
+
+                <button onclick="playAudio()">▶ تشغيل</button>
+                <button onclick="pauseAudio()">⏸ إيقاف</button>
+                <button onclick="rewind10()">⏪ -10s</button>
+                <button onclick="forward10()">⏩ +10s</button>
+            </div>
+        </div>
+
+        <!-- الآيات -->
+        <div id="ayat" class="ayah-box"></div>
+
+        <!-- التنقل -->
+        <div class="footer-nav">
+            <button onclick="prevSurah()">السورة السابقة</button>
+            <button onclick="nextSurah()">السورة التالية</button>
+        </div>
+    </div>
+
+<script src="app.js"></script>
+</body>
+</html>
